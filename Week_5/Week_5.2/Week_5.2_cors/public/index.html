@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>CORS Sum</title>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.7.6/axios.min.js"></script>
+	<script>
+		function sendRequest() {
+			const a = document.getElementById("a").value;
+			const b = document.getElementById("b").value;
+			axios.post("http://localhost:3000/sum", { a: a, b: b })
+				.then(function (res) {
+					alert('Result: ' + res.data.ans);
+				})
+				.catch(function (err) {
+					console.error(err);
+					alert('Request failed. See console for details.');
+				});
+		}
+	</script>
+</head>
+<body>
+	<input id="a" type="text" placeholder="First value" />
+	<input id="b" type="text" placeholder="Second value" />
+	<button onclick="sendRequest()">Find sum</button>
+</body>
+</html>
